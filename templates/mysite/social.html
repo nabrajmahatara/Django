@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Social{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <div class="shell">
+
+        <p class="eyebrow">CONNECT WITH ME</p>
+
+        <h2>Social Links</h2>
+
+        <div class="row">
+
+            {% for social in socials %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="post-card">
+
+                    <div class="body text-center">
+
+                        <h3>{{ social.platform }}</h3>
+
+                        <a href="{{ social.url }}" target="_blank" class="btn btn-ink mt-3">
+
+                            Visit
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p>No social links added yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

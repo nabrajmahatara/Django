@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}CV{% endblock %}
+
+{% block content %}
+
+<section class="section">
+  <div class="shell">
+
+    <p class="eyebrow">Curriculum Vitae</p>
+
+    <h1 class="mb-5">Curriculum Vitae</h1>
+
+    <!-- Personal Information -->
+    <div class="post-card mb-4">
+      <div class="body">
+        <h2>{{ detail.first_name }} {{ detail.last_name }}</h2>
+
+        <p><strong>Email:</strong> {{ detail.email }}</p>
+
+        <p><strong>Phone:</strong> {{ detail.phone }}</p>
+
+        <p><strong>Address:</strong> {{ detail.address }}</p>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="post-card mb-4">
+      <div class="body">
+        <h2>Experience</h2>
+
+        {% for e in experiences %}
+        <div class="mb-4">
+          <h4>{{ e.position }}</h4>
+
+          <p>{{ e.company }}</p>
+
+          <p>
+            {{ e.start_year }}
+            {% if e.end_year %}
+            - {{ e.end_year }}
+            {% else %}
+            - Present
+            {% endif %}
+          </p>
+        </div>
+        {% empty %}
+        <p>No experience added.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="post-card mb-4">
+      <div class="body">
+        <h2>Education</h2>
+
+        {% for q in qualifications %}
+        <div class="mb-4">
+          <h4>{{ q.title }}</h4>
+
+          <p>{{ q.institute }}</p>
+
+          <p>
+            {{ q.start_year }}
+            {% if q.end_year %}
+            - {{ q.end_year }}
+            {% else %}
+            - Present
+            {% endif %}
+          </p>
+        </div>
+        {% empty %}
+        <p>No qualifications added.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Certificates -->
+    <div class="post-card">
+      <div class="body">
+        <h2>Certificates</h2>
+
+        {% for c in certificates %}
+        <div class="mb-3">
+          <h4>{{ c.title }}</h4>
+
+          <p>{{ c.issue_date }}</p>
+        </div>
+        {% empty %}
+        <p>No certificates added.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

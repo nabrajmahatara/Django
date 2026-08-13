@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<header class="hero">
+  <div class="shell">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7">
+        <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+
+        <h1>
+          {{ detail.first_name }}
+
+          <span> {{ detail.last_name }} </span>
+        </h1>
+
+        <p class="lead mt-4">{{ detail.hobbies }}</p>
+
+        <div class="d-flex gap-3 mt-4">
+          <a href="{% url 'projects' %}" class="btn btn-ink"> View Projects </a>
+
+          <a href="{% url 'blog' %}" class="btn btn-ghost"> Visit Blog </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="portrait">
+          {% if detail.profile_image %}
+          <img src="{{ detail.profile_image.url }}" alt="{{ detail.first_name }}" />
+          {% else %}
+          <img src="{% static 'images/default.jpg' %}" alt="Default profile" />
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<hr class="rule" />
+
+<!-- ABOUT -->
+
+<section class="section">
+  <div class="shell">
+    <div class="row">
+      <div class="col-lg-4">
+        <p class="eyebrow">ABOUT ME</p>
+
+        <h2>Who I Am</h2>
+      </div>
+
+      <div class="col-lg-8">
+        <h4>{{ detail.first_name }} {{ detail.last_name }}</h4>
+
+        <p>I am passionate about Django, Python and Full Stack Development.</p>
+
+        <p>{{ detail.hobbies }}</p>
+
+        <p>
+          <strong>Email:</strong>
+
+          {{ detail.email }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- EXPERIENCE -->
+
+<section class="section">
+  <div class="shell">
+    <p class="eyebrow">EXPERIENCE</p>
+
+    <h2 class="mb-4">My Journey</h2>
+
+    {% for e in experiences %}
+
+    <a class="work-row">
+      <span class="year"> {{ e.start_year }} </span>
+
+      <span class="title"> {{ e.company }} </span>
+
+      <span class="kind"> {{ e.position }} </span>
+    </a>
+
+    {% empty %}
+
+    <p>No Experience Added.</p>
+
+    {% endfor %}
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- EDUCATION -->
+
+<section class="section">
+  <div class="shell">
+    <p class="eyebrow">QUALIFICATIONS</p>
+
+    <h2>Education</h2>
+
+    <div class="row">
+      {% for q in qualifications %}
+
+      <div class="col-md-6">
+        <div class="post-card">
+          <div class="body">
+            <h3>{{ q.title }}</h3>
+
+            <p>{{ q.institute }}</p>
+
+            <p>
+              {{ q.start_year }} - {% if q.end_year %} {{ q.end_year }} {% else
+              %} Present {% endif %}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {% empty %}
+
+      <p>No Qualification Added.</p>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- CERTIFICATES -->
+
+<section class="section">
+  <div class="shell">
+    <p class="eyebrow">CERTIFICATES</p>
+
+    <h2>Achievements</h2>
+
+    <div class="row">
+      {% for c in certificates %}
+
+      <div class="col-md-4">
+        <div class="post-card">
+          <div class="body">
+            <h3>{{ c.title }}</h3>
+
+            <p>Issued: {{ c.issue_date }}</p>
+          </div>
+        </div>
+      </div>
+
+      {% empty %}
+
+      <p>No Certificates Added.</p>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<hr class="rule">
+
+<section class="section">
+
+  <div class="shell">
+
+    <p class="eyebrow">SKILLS</p>
+
+    <h2>Technical Skills</h2>
+
+    <div class="row">
+
+      {% for skill in skills %}
+
+      <div class="col-md-6 mb-4">
+
+        <h5>{{ skill.name }}</h5>
+
+        <div class="progress" style="height:10px;">
+
+          <div class="progress-bar bg-primary" role="progressbar" style="width: {{ skill.percentage }}%;">
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {% empty %}
+
+      <p>No skills added yet.</p>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LATEST BLOG -->
+
+<section class="section">
+  <div class="shell">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <p class="eyebrow">LATEST BLOGS</p>
+
+        <h2>Recent Posts</h2>
+      </div>
+
+      <a href="{% url 'blog' %}" class="btn btn-ghost"> View All </a>
+    </div>
+
+    <div class="row">
+      {% for blog in blogs|slice:":3" %}
+
+      <div class="col-lg-4">
+        <article class="post-card">
+          {% if blog.image %}
+
+          <img src="{{ blog.image.url }}" class="thumb" />
+
+          {% endif %}
+
+          <div class="body">
+            <p class="meta">{{ blog.created_at|date:"d M Y" }}</p>
+
+            <h3>
+              <a href="{% url 'blog_details' blog.id %}"> {{ blog.title }} </a>
+            </h3>
+
+            <p>{{ blog.content|truncatewords:20 }}</p>
+
+            <a class="more" href="{% url 'blog_details' blog.id %}">
+              Read More →
+            </a>
+          </div>
+        </article>
+      </div>
+
+      {% empty %}
+
+      <p>No Blogs Yet.</p>
+
+      {% endfor %}
+      <hr class="rule">
+
+      <section class="section contact">
+
+        <div class="shell">
+
+          <div class="row">
+
+            <div class="col-lg-5">
+
+              <p class="eyebrow">
+
+                CONTACT
+
+              </p>
+
+              <h2>
+
+                Let's Work Together
+
+              </h2>
+
+              <p>
+
+                Interested in working together or have a project in mind?
+
+              </p>
+
+              <p>
+
+                <strong>Email</strong><br>
+
+                {{ detail.email }}
+
+              </p>
+
+              <p>
+
+                <strong>Address</strong><br>
+
+                {{ detail.address }}
+
+              </p>
+
+            </div>
+
+            <div class="col-lg-7">
+              {% if messages %}
+              {% for message in messages %}
+              <div class="alert alert-success">
+                {{ message }}
+              </div>
+              {% endfor %}
+              {% endif %}
+              <form method="POST">
+                {% csrf_token %}
+
+                <input type="text" name="name" class="form-control mb-3" placeholder="Your Name" required>
+
+                <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
+
+                <input type="text" name="subject" class="form-control mb-3" placeholder="Subject">
+
+                <textarea name="message" class="form-control mb-3" rows="5" placeholder="Message" required></textarea>
+
+                <button type="submit" class="btn btn-ink">
+                  Send Message
+                </button>
+              </form>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

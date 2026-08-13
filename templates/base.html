@@ -1,0 +1,111 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{% block title %}Portfolio{% endblock %}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+
+<body>
+  <nav class="navbar navbar-expand-lg nav sticky-top">
+    <div class="shell">
+      <a class="navbar-brand" href="{% url 'home' %}"> Nabraj </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+              href="{% url 'home' %}">
+              Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+              href="{% url 'about' %}">
+              About
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'cv' %}active{% endif %}" href="{% url 'cv' %}">
+              CV
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}"
+              href="{% url 'projects' %}">
+              Projects
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'blog' %}active{% endif %}"
+              href="{% url 'blog' %}">
+              Blog
+            </a>
+          </li>
+
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'social' %}active{% endif %}"
+              href="{% url 'social' %}">
+              Social
+            </a>
+          </li>
+
+          </li>
+          <button id="theme-toggle" class="theme-btn">🌙</button>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  {% block content %} {% endblock %}
+
+  <footer class="shell">
+    <div class="foot d-flex justify-content-between flex-wrap">
+      <span> ©  Nabraj </span>
+
+      <span> Nepal </span>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init({
+      duration: 900,
+      once: true
+    });
+  </script>
+
+  <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+
+</html>
