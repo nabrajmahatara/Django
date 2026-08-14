@@ -19,8 +19,6 @@ jobs:
           username: 'ubuntu'
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-
-          script: |
             # Navigate to your live project directory
             cd /home/ubuntu/Django
             
