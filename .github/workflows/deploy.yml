@@ -15,9 +15,11 @@ jobs:
       - name: Deploy to AWS EC2 via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: ${{ secrets.SERVER_IP }}
-          username: ${{ secrets.SERVER_USER }}
+          host: '100.27.201.196'
+          username: 'ubuntu'
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+
           script: |
             # Navigate to your live project directory
             cd /home/ubuntu/Django
