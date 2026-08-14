@@ -12,7 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-d$=b_!wmwkm98a98))(a)r@v86_oynm=p&c6ql@6z*dov^dm_4'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 # FIXED: Authorized routing entry points matching your actual environment profile
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '100.27.201.196', 'nabrajmahatara.com.np', 'www.nabrajmahatara.com.np']
