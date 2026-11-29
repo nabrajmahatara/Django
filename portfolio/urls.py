@@ -15,21 +15,21 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from django.http import HttpResponse
-from django.conf.urls.static import static
-from mysite.views import home, about, cv, projects, social
-from post.views import blog, blog_details
+from django.urls import path, re_path
+from django.views.static import serve
 from django.conf import settings
 
+from mysite.views import home, about, cv, projects, social
+from post.views import blog, blog_details
 
 urlpatterns = [
     path('', home, name='home'),
-    path('about/', about, name='about',),
+    path('about/', about, name='about'),
     path('cv/', cv, name='cv'),
     path('projects/', projects, name='projects'),
     path('blog/', blog, name='blog'),
-    path('blog/<int:id>/', blog_details, name='blog_details'),  
-    path("social/", social, name="social"),
+    path('blog/<int:id>/', blog_details, name='blog_details'),
+    path('social/', social, name='social'),
     path('admin/', admin.site.urls),
-]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+]
