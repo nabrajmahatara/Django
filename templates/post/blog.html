@@ -1,99 +1,94 @@
-{% extends "base.html" %} {% load static %} {% block title %}Blog{% endblock %}
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Blog — Nabraj{% endblock %}
+
 {% block content %}
-<form method="GET" class="mb-5">
+<section class="page-top-pad">
+  <div class="shell-wide">
+    <div class="split-header">
+      <div>
+        <div style="margin-bottom: 16px;">
+          <span class="px-pill px-corners px-pill-ink">
+            <span class="px-pill-inner"><span class="px-dot"></span>digital journal</span>
+          </span>
+        </div>
+        <h1 class="display-section">stories &amp; notes.</h1>
+      </div>
 
-  <div class="input-group">
-
-    <input type="text" name="search" class="form-control" placeholder="Search blog..." value="{{ search }}">
-
-    <button class="btn btn-ink">
-      Search
-    </button>
-
-  </div>
-
-</form>
-<header class="hero">
-  <div class="shell">
-    <p class="eyebrow">BLOG</p>
-
-    <h1>Latest Articles</h1>
-
-    <p class="lead">Thoughts, tutorials and projects I've been working on.</p>
-  </div>
-</header>
-
-<hr class="rule" />
-
-<section class="section">
-  <div class="shell">
-    <!-- TAGS -->
-
-    <div class="mb-5">
-      <h5 class="mb-3">Browse Tags</h5>
-
-      {% for tag in tags %}
-
-      <span class="skill"> {{ tag.name }} </span>
-
-      {% empty %}
-
-      <p>No Tags Available</p>
-
-      {% endfor %}
+      <div>
+        <p class="body-copy" style="margin-bottom: 18px;">
+          Thoughts, stories from Nepal, tutorials, and things I'm exploring.
+        </p>
+        <form method="GET" class="search-bar-form">
+          <input type="text" name="search" class="px-input" placeholder="search articles..." value="{{ search }}" />
+          <button type="submit" class="px-btn px-btn-ink">
+            <span class="px-btn-inner">search</span>
+          </button>
+        </form>
+      </div>
     </div>
 
-    <div class="row g-4">
+    <!-- TAG FILTER PILLS -->
+    {% if tags %}
+    <div class="stack-tags" style="margin-bottom: 44px;">
+      <a href="{% url 'blog' %}" class="px-pill px-corners {% if not active_tag and not search %}px-pill-ink{% endif %}">
+        <span class="px-pill-inner">all</span>
+      </a>
+      {% for tag in tags %}
+      <a href="{% url 'blog' %}?tag={{ tag.name|urlencode }}" class="px-pill px-corners {% if active_tag|lower == tag.name|lower %}px-pill-ink{% endif %}">
+        <span class="px-pill-inner">{{ tag.name|lower }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- PIXEL LAPTOP BLOG GRID -->
+    <div class="laptop-grid">
       {% for blog in blogs %}
-
-
-      <div class="col-lg-4 col-md-6">
-        <article class="post-card">
-          {% if blog.image %}
-
-          <img src="{{ blog.image.url }}" class="thumb w-100" />
-
-          {% endif %}
-
-          <div class="body">
-            <p class="meta">{{ blog.created_at|date:"d M Y" }}</p>
-
-            <h3>
-              <a href="{% url 'blog_details' blog.id %}"> {{ blog.title }} </a>
-            </h3>
-
-            <p>{{ blog.content|truncatewords:25 }}</p>
-
-            <div class="mt-3">
-              <strong> Author </strong>
-
-              {{ blog.author.name }}
+      <a href="{% url 'blog_details' blog.id %}" class="laptop-card" data-reveal>
+        <div class="laptop-device">
+          <div class="laptop-lid px-lid">
+            <div class="laptop-cam" aria-hidden="true"></div>
+            <div class="laptop-screen">
+              {% if blog.image %}
+              <img src="{{ blog.image.url }}" alt="{{ blog.title }}" loading="lazy" />
+              {% else %}
+              <div class="pixel-fallback-stage">
+                <div class="fallback-terminal px-corners">
+                  <div><span class="prompt">$</span> cat article_{{ blog.id }}.md</div>
+                </div>
+              </div>
+              {% endif %}
             </div>
+          </div>
+          <svg class="laptop-base" viewBox="0 0 240 14" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="0" y="0" width="240" height="8" fill="#1c2431"/>
+            <rect x="4" y="2" width="232" height="4" fill="#ebe5d1"/>
+            <rect x="96" y="2" width="48" height="3" fill="#1c2431"/>
+            <rect x="8" y="8" width="224" height="6" fill="#1c2431"/>
+          </svg>
+        </div>
 
-            <div class="mt-2">
-              {% for tag in blog.tags.all %}
-
-              <span class="skill"> {{ tag.name }} </span>
-
-              {% endfor %}
-            </div>
-
-            <a href="{% url 'blog_details' blog.id %}" class="more mt-4">
-              Read Article →
+        <div class="laptop-info">
+          <h3>{{ blog.title|lower }}</h3>
+          <p class="meta-line">{{ blog.author.name|lower }} · {{ blog.created_at|date:"d M Y"|lower }}</p>
+          <p class="body-copy" style="margin-top: 8px; font-size: 15px;">{{ blog.content|truncatewords:20 }}</p>
+        </div>
+      </a>
+      {% empty %}
+      <div class="px-frame px-corners" style="--bw: 3px;">
+        <div class="px-frame-inner" style="padding: 32px;">
+          <h2 class="card-title">no articles found.</h2>
+          <p class="body-copy" style="margin-top: 8px;">Try another keyword or clear the active filter.</p>
+          <div style="margin-top: 16px;">
+            <a href="{% url 'blog' %}" class="px-btn px-btn-paper">
+              <span class="px-btn-inner">reset filters</span>
             </a>
           </div>
-        </article>
-      </div>
-
-      {% empty %}
-      <div class="text-center py-5">
-        <h3>No blog found.</h3>
-        <p>Try another keyword.</p>
+        </div>
       </div>
       {% endfor %}
-
     </div>
   </div>
 </section>
-
 {% endblock %}

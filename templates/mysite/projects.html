@@ -1,68 +1,93 @@
-{% extends "base.html" %} {% block title %}Projects{% endblock %}
+{% extends "base.html" %}
+{% block title %}Work & Projects — Nabraj{% endblock %}
+
 {% block content %}
+<section class="page-top-pad">
+  <div class="shell-wide">
+    <div class="split-header">
+      <div>
+        <div style="margin-bottom: 16px;">
+          <span class="px-pill px-corners px-pill-ink">
+            <span class="px-pill-inner"><span class="px-dot"></span>selected work</span>
+          </span>
+        </div>
+        <h1 class="display-section">projects i've built.</h1>
+      </div>
+      <p class="body-copy">
+        Web apps, e-commerce builds, and experiments crafted with Django, Python, React, and modern web tooling.
+      </p>
+    </div>
 
-<section class="section">
-  <div class="row g-4">
+    <div class="apps-grid">
+      {% for project in projects %}
+      <article class="window-card" data-reveal>
+        <div class="px-frame px-corners window-frame-wrap" style="--bw: 3px;">
+          <div class="px-frame-inner">
+            <div class="window-topbar">
+              <div class="window-title-group">
+                <span class="window-favicon"></span>
+                <span class="window-domain">{{ project.title|slugify }}.app</span>
+              </div>
+              <div class="window-controls" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
 
-    {% for project in projects %}
-
-    <div class="col-lg-6">
-
-      <div class="post-card">
-
-        {% if project.image %}
-        <img src="{{ project.image.url }}" class="thumb">
-        {% endif %}
-
-        <div class="body">
-
-          <h3>{{ project.title }}</h3>
-
-          <p>{{ project.description }}</p>
-
-          <p>
-
-            <strong>Technology</strong>
-
-          </p>
-
-          {% for tech in project.technologies.split %}
-          <span class="skill">{{ tech }}</span>
-          {% endfor %}
-
-          <div class="mt-4">
-
-            {% if project.github_link %}
-            <a href="{{ project.github_link }}" class="btn btn-ghost">
-              GitHub
-            </a>
-            {% endif %}
-
-            {% if project.live_demo %}
-            <a href="{{ project.live_demo }}" class="btn btn-ink">
-              Live Demo
-            </a>
-            {% endif %}
-
+            <div class="window-stage">
+              {% if project.image %}
+              <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy" />
+              {% else %}
+              <div class="pixel-fallback-stage">
+                <div class="fallback-terminal px-corners">
+                  <div><span class="prompt">$</span> open {{ project.title|slugify }}</div>
+                  <div><span class="accent">&gt;</span> stack: {{ project.technologies }}</div>
+                  <div><span class="prompt">ok</span> shipped · {{ project.created_at|date:"M Y"|lower }}</div>
+                </div>
+                <div class="fallback-footer-bars" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              {% endif %}
+            </div>
           </div>
-
         </div>
 
+        <div class="window-meta-badges">
+          <span class="px-pill px-corners px-pill-ink">
+            <span class="px-pill-inner"><span class="px-dot"></span>{{ project.created_at|date:"Y" }}</span>
+          </span>
+          <span class="px-pill px-corners">
+            <span class="px-pill-inner">{{ project.technologies|lower }}</span>
+          </span>
+        </div>
+
+        <div class="window-body">
+          <h2 class="card-title">{{ project.title|lower }}</h2>
+          <p class="body-copy">{{ project.description }}</p>
+        </div>
+
+        <div class="window-actions">
+          {% if project.github %}
+          <a href="{{ project.github }}" target="_blank" rel="noopener" class="px-btn px-btn-paper">
+            <span class="px-btn-inner">github ↗</span>
+          </a>
+          {% endif %}
+          {% if project.live_demo %}
+          <a href="{{ project.live_demo }}" target="_blank" rel="noopener" class="px-btn px-btn-grass">
+            <span class="px-btn-inner">live demo ↗</span>
+          </a>
+          {% endif %}
+        </div>
+      </article>
+      {% empty %}
+      <div class="px-frame px-corners" style="--bw: 3px;">
+        <div class="px-frame-inner" style="padding: 32px;">
+          <h2 class="card-title">no projects added yet.</h2>
+          <p class="body-copy" style="margin-top: 8px;">Check back soon for new builds.</p>
+        </div>
       </div>
-
+      {% endfor %}
     </div>
-
-    {% empty %}
-
-    <div class="col-12">
-
-      <h3>No Projects Added Yet.</h3>
-
-    </div>
-
-    {% endfor %}
-
   </div>
 </section>
-
 {% endblock %}

@@ -1,98 +1,101 @@
 {% extends "base.html" %}
-{% block title %}CV{% endblock %}
+{% block title %}CV — {{ detail.first_name|default:"Nabraj" }}{% endblock %}
 
 {% block content %}
+<section class="page-top-pad">
+  <div class="shell-wide">
+    <div class="split-header">
+      <div>
+        <div style="margin-bottom: 16px;">
+          <span class="px-pill px-corners px-pill-ink">
+            <span class="px-pill-inner"><span class="px-dot"></span>curriculum vitae</span>
+          </span>
+        </div>
+        <h1 class="display-section">{{ detail.first_name|default:"nabraj"|lower }} {{ detail.last_name|default:"mahatara"|lower }}.</h1>
+      </div>
 
-<section class="section">
-  <div class="shell">
-
-    <p class="eyebrow">Curriculum Vitae</p>
-
-    <h1 class="mb-5">Curriculum Vitae</h1>
-
-    <!-- Personal Information -->
-    <div class="post-card mb-4">
-      <div class="body">
-        <h2>{{ detail.first_name }} {{ detail.last_name }}</h2>
-
-        <p><strong>Email:</strong> {{ detail.email }}</p>
-
-        <p><strong>Phone:</strong> {{ detail.phone }}</p>
-
-        <p><strong>Address:</strong> {{ detail.address }}</p>
+      <div class="px-frame px-corners" style="--bw: 3px; --surface: var(--paper-2);">
+        <div class="px-frame-inner status-card-inner" style="padding: 20px;">
+          <p class="meta-line"><strong>email:</strong> {{ detail.email }}</p>
+          <p class="meta-line" style="margin-top: 6px;"><strong>location:</strong> {{ detail.address|default:"Pokhara" }}, Nepal</p>
+        </div>
       </div>
     </div>
 
-    <!-- Experience -->
-    <div class="post-card mb-4">
-      <div class="body">
-        <h2>Experience</h2>
-
+    <!-- EXPERIENCE -->
+    <div style="margin-bottom: 56px;">
+      <h2 class="card-title" style="margin-bottom: 20px;">experience</h2>
+      <div class="journey-list">
         {% for e in experiences %}
-        <div class="mb-4">
-          <h4>{{ e.position }}</h4>
-
-          <p>{{ e.company }}</p>
-
-          <p>
-            {{ e.start_year }}
-            {% if e.end_year %}
-            - {{ e.end_year }}
-            {% else %}
-            - Present
+        <div class="px-frame px-corners journey-row-frame" style="--bw: 3px;">
+          <div class="px-frame-inner journey-row-inner">
+            <span class="journey-date">
+              {{ e.start_year|date:"M Y"|lower }} — {% if e.end_year %}{{ e.end_year|date:"M Y"|lower }}{% else %}present{% endif %}
+            </span>
+            <div>
+              <div class="journey-role">{{ e.position|lower }}</div>
+              <div class="journey-org">{{ e.company }} · {{ e.skills }}</div>
+            </div>
+            {% if e.is_current %}
+            <span class="px-pill px-corners px-pill-ink">
+              <span class="px-pill-inner"><span class="px-dot"></span>current</span>
+            </span>
             {% endif %}
-          </p>
+          </div>
         </div>
         {% empty %}
-        <p>No experience added.</p>
+        <p class="body-copy">No experience added yet.</p>
         {% endfor %}
       </div>
     </div>
 
-    <!-- Education -->
-    <div class="post-card mb-4">
-      <div class="body">
-        <h2>Education</h2>
-
+    <!-- EDUCATION -->
+    <div style="margin-bottom: 56px;">
+      <h2 class="card-title" style="margin-bottom: 20px;">education</h2>
+      <div class="journey-list">
         {% for q in qualifications %}
-        <div class="mb-4">
-          <h4>{{ q.title }}</h4>
-
-          <p>{{ q.institute }}</p>
-
-          <p>
-            {{ q.start_year }}
-            {% if q.end_year %}
-            - {{ q.end_year }}
-            {% else %}
-            - Present
-            {% endif %}
-          </p>
+        <div class="px-frame px-corners journey-row-frame" style="--bw: 3px;">
+          <div class="px-frame-inner journey-row-inner">
+            <span class="journey-date">
+              {{ q.start_year|date:"Y" }} — {% if q.end_year %}{{ q.end_year|date:"Y" }}{% else %}present{% endif %}
+            </span>
+            <div>
+              <div class="journey-role">{{ q.title|lower }}</div>
+              <div class="journey-org">{{ q.institute }}</div>
+            </div>
+            <span class="px-pill px-corners px-pill-paper2">
+              <span class="px-pill-inner">degree</span>
+            </span>
+          </div>
         </div>
         {% empty %}
-        <p>No qualifications added.</p>
+        <p class="body-copy">No qualifications added yet.</p>
         {% endfor %}
       </div>
     </div>
 
-    <!-- Certificates -->
-    <div class="post-card">
-      <div class="body">
-        <h2>Certificates</h2>
-
+    <!-- CERTIFICATES -->
+    <div>
+      <h2 class="card-title" style="margin-bottom: 20px;">certificates</h2>
+      <div class="journey-list">
         {% for c in certificates %}
-        <div class="mb-3">
-          <h4>{{ c.title }}</h4>
-
-          <p>{{ c.issue_date }}</p>
+        <div class="px-frame px-corners journey-row-frame" style="--bw: 3px;">
+          <div class="px-frame-inner journey-row-inner">
+            <span class="journey-date">{{ c.issue_date|date:"M Y"|lower }}</span>
+            <div>
+              <div class="journey-role">{{ c.title|lower }}</div>
+              <div class="journey-org">{{ c.issuing_organization }}</div>
+            </div>
+            <span class="px-pill px-corners">
+              <span class="px-pill-inner"><span class="px-dot px-dot-sun"></span>verified</span>
+            </span>
+          </div>
         </div>
         {% empty %}
-        <p>No certificates added.</p>
+        <p class="body-copy">No certificates added yet.</p>
         {% endfor %}
       </div>
     </div>
-
   </div>
 </section>
-
 {% endblock %}

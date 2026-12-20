@@ -1,45 +1,66 @@
-{% extends "base.html" %} {% load static %} {% block title %}About{% endblock %}
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About — {{ detail.first_name|default:"Nabraj" }}{% endblock %}
+
 {% block content %}
+<section class="page-top-pad">
+  <div class="shell-wide">
+    <div style="margin-bottom: 18px;">
+      <span class="px-pill px-corners px-pill-ink">
+        <span class="px-pill-inner"><span class="px-dot"></span>about me</span>
+      </span>
+    </div>
 
-<section class="section">
-  <div class="shell">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-5">
-        {% if detail.profile_image %}
+    <div class="about-grid">
+      <div class="about-copy-stack">
+        <h1 class="display-section">
+          {{ detail.first_name|default:"nabraj"|lower }} {{ detail.last_name|default:"mahatara"|lower }}.
+        </h1>
 
-        <img src="{{ detail.profile_image.url }}" class="img-fluid rounded" />
+        <p class="lead-copy">
+          {{ detail.bio|default:"Full-stack developer building web applications with Django, Python, and React." }}
+        </p>
 
+        {% if detail.hobbies %}
+        <p class="body-copy">
+          <strong>Outside of coding:</strong> {{ detail.hobbies }}
+        </p>
         {% endif %}
+
+        <div class="window-actions" style="margin-top: 24px;">
+          <a href="{% url 'cv' %}" class="px-btn px-btn-ink">
+            <span class="px-btn-inner">view cv <span class="arrow">-&gt;</span></span>
+          </a>
+          <a href="{% url 'home' %}#contact" class="px-btn px-btn-grass">
+            <span class="px-btn-inner">say hi <span class="arrow">-&gt;</span></span>
+          </a>
+        </div>
       </div>
 
-      <div class="col-lg-7">
+      <aside class="px-frame px-corners" style="--bw: 3px; --surface: var(--paper-2);">
+        <div class="px-frame-inner status-card-inner">
+          {% if detail.profile_image %}
+          <div class="px-frame px-corners" style="--bw: 3px; margin-bottom: 22px;">
+            <div class="px-frame-inner" style="aspect-ratio: 4 / 3; overflow: hidden;">
+              <img src="{{ detail.profile_image.url }}" alt="{{ detail.first_name }} {{ detail.last_name }}" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+          </div>
+          {% endif %}
 
-        <p class="eyebrow">ABOUT ME</p>
-
-        <h1>{{ detail.first_name }} {{ detail.last_name }}</h1>
-
-        <p>{{ detail.bio }}</p>
-
-        <p>
-          <strong>Email:</strong>
-
-          {{ detail.email }}
-        </p>
-
-        <p>
-          <strong>Address:</strong>
-
-          {{ detail.address }}
-        </p>
-
-        <p>
-          <strong>Hobbies:</strong>
-
-          {{ detail.hobbies }}
-        </p>
-      </div>
+          <h2 class="status-heading">
+            <span class="px-dot" style="width: 12px; height: 12px;"></span>
+            quick facts
+          </h2>
+          <ul class="status-list">
+            <li>Based in {{ detail.address|default:"Pokhara" }}, Nepal</li>
+            <li>Email: {{ detail.email }}</li>
+            {% if detail.is_student %}
+            <li>Currently studying BIT</li>
+            {% endif %}
+          </ul>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
-
 {% endblock %}

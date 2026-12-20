@@ -1,48 +1,57 @@
-{% extends "base.html" %} {% block title %} {{ post.title }} {% endblock %}
-{%block content %}
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — Nabraj{% endblock %}
 
-<section class="section">
-  <div class="shell">
-    <div class="article">
-      <p class="eyebrow">Blog Article</p>
-
-      <h1>{{ post.title }}</h1>
-
-      <div class="article-meta">
-        <span> {{ post.author.name }} </span>
-
-        <span> {{ post.created_at|date:"d M Y" }} </span>
+{% block content %}
+<section class="page-top-pad">
+  <div class="shell-wide">
+    <article class="article-shell">
+      <div style="margin-bottom: 18px;">
+        <a href="{% url 'blog' %}" class="px-btn px-btn-paper">
+          <span class="px-btn-inner">← back to blog</span>
+        </a>
       </div>
 
-      {% if post.image %}
+      <h1 class="display-section" style="margin-top: 20px;">{{ post.title|lower }}</h1>
 
-      <div class="article-hero">
-        <img
-          src="{{ post.image.url }}"
-          class="w-100 h-100"
-          style="object-fit: cover"
-        />
-      </div>
-
-      {% endif %}
-
-      <div class="mt-4">
+      <div class="window-meta-badges" style="margin-top: 18px;">
+        <span class="px-pill px-corners px-pill-ink">
+          <span class="px-pill-inner"><span class="px-dot"></span>{{ post.author.name|lower }}</span>
+        </span>
+        <span class="px-pill px-corners px-pill-paper2">
+          <span class="px-pill-inner">{{ post.created_at|date:"d M Y"|lower }}</span>
+        </span>
         {% for tag in post.tags.all %}
-
-        <span class="skill"> {{ tag.name }} </span>
-
+        <a href="{% url 'blog' %}?tag={{ tag.name|urlencode }}" class="px-pill px-corners">
+          <span class="px-pill-inner">#{{ tag.name|lower }}</span>
+        </a>
         {% endfor %}
       </div>
 
-      <hr class="my-5" />
-
-      <p>{{ post.content|linebreaks }}</p>
-
-      <div class="mt-5">
-        <a href="{% url 'blog' %}" class="btn btn-ghost"> ← Back to Blog </a>
+      {% if post.image %}
+      <div class="px-frame px-corners" style="--bw: 3px; margin-block: 36px;">
+        <div class="px-frame-inner">
+          <div class="window-topbar">
+            <div class="window-title-group">
+              <span class="window-favicon"></span>
+              <span class="window-domain">cover_image.jpg</span>
+            </div>
+            <div class="window-controls" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div style="max-height: 480px; overflow: hidden;">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+        </div>
       </div>
-    </div>
+      {% endif %}
+
+      <div class="px-frame px-corners" style="--bw: 3px; margin-top: 28px;">
+        <div class="px-frame-inner article-body" style="padding: 32px;">
+          {{ post.content|linebreaks }}
+        </div>
+      </div>
+    </article>
   </div>
 </section>
-
 {% endblock %}

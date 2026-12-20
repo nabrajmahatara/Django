@@ -13,23 +13,25 @@ from django.db.models import Q
 
 def blog(request):
     search = request.GET.get('search', '')
+    active_tag = request.GET.get('tag', '')
     blogs = Blog.objects.all().order_by("-created_at")
     tags = Tag.objects.all()
-    authors =Author.objects.all() 
+    authors = Author.objects.all()
     if search:
         blogs = blogs.filter(
             Q(title__icontains=search) |
             Q(content__icontains=search)
         )
-    context={
+    if active_tag:
+        blogs = blogs.filter(tags__name__iexact=active_tag)
+    context = {
         "blogs": blogs,
-        'tags':tags,
-        'authors':authors,
+        "tags": tags,
+        "authors": authors,
         "search": search,
-
+        "active_tag": active_tag,
     }
-    
-    return render(request, "post/blog.html", context) 
+    return render(request, "post/blog.html", context)
 
 
 

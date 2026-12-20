@@ -1,51 +1,44 @@
 {% extends "base.html" %}
-
-{% block title %}Social{% endblock %}
+{% block title %}Social Links — Nabraj{% endblock %}
 
 {% block content %}
-
-<section class="section">
-
-    <div class="shell">
-
-        <p class="eyebrow">CONNECT WITH ME</p>
-
-        <h2>Social Links</h2>
-
-        <div class="row">
-
-            {% for social in socials %}
-
-            <div class="col-md-4 mb-4">
-
-                <div class="post-card">
-
-                    <div class="body text-center">
-
-                        <h3>{{ social.platform }}</h3>
-
-                        <a href="{{ social.url }}" target="_blank" class="btn btn-ink mt-3">
-
-                            Visit
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            {% empty %}
-
-            <p>No social links added yet.</p>
-
-            {% endfor %}
-
+<section class="page-top-pad">
+  <div class="shell-wide">
+    <div class="split-header">
+      <div>
+        <div style="margin-bottom: 16px;">
+          <span class="px-pill px-corners px-pill-ink">
+            <span class="px-pill-inner"><span class="px-dot"></span>connect</span>
+          </span>
         </div>
-
+        <h1 class="display-section">find me online.</h1>
+      </div>
+      <p class="body-copy">
+        Follow my code, projects, and updates across platforms. Always happy to connect!
+      </p>
     </div>
 
+    <div class="grid-3">
+      {% for social in socials %}
+      <div class="px-frame px-corners journey-row-frame" style="--bw: 3px;">
+        <div class="px-frame-inner" style="padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;">
+          <div>
+            <span class="px-pill px-corners px-pill-paper2" style="margin-bottom: 14px;">
+              <span class="px-pill-inner"><span class="px-dot"></span>profile</span>
+            </span>
+            <h2 class="card-title">{{ social.platform|lower }}</h2>
+          </div>
+          <div>
+            <a href="{{ social.url }}" target="_blank" rel="noopener" class="px-btn px-btn-ink">
+              <span class="px-btn-inner">visit {{ social.platform|lower }} ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="body-copy">No social links added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
 </section>
-
 {% endblock %}
