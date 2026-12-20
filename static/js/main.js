@@ -94,81 +94,87 @@
     });
   });
 
-  /* 5. PIXEL HIMALAYAN VALLEY BACKDROP (DAY & SUNSET) */
+  /* 5. PIXEL HIMALAYAN VALLEY BACKDROP (DAY & SUNSET, SQUARE PIXELS ON ALL SCREENS) */
   function drawMountainScene(canvas, mode) {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const W = 320;
-    const H = 180;
+    const rect = canvas.getBoundingClientRect();
+    const pixelScale = 4;
+    const W = Math.max(96, Math.round((rect.width || window.innerWidth) / pixelScale));
+    const H = Math.max(90, Math.round((rect.height || 640) / pixelScale));
     canvas.width = W;
     canvas.height = H;
     ctx.imageSmoothingEnabled = false;
 
     const isSunset = mode === "sunset";
+    const horizonY = Math.round(H * 0.68);
 
     // Sky bands (stepped pixel bands)
     const skyBands = isSunset
       ? ["#d96b59", "#e57d62", "#f08a6f", "#f6a25b", "#ffb547", "#ffd078"]
       : ["#79bcf0", "#8cc8f5", "#a4d5f8", "#bde1fa", "#cfe8fb", "#dff1fd"];
 
-    const bandH = Math.ceil(118 / skyBands.length);
+    const bandH = Math.ceil(horizonY / skyBands.length);
     skyBands.forEach((col, idx) => {
       ctx.fillStyle = col;
-      ctx.fillRect(0, idx * bandH, W, bandH);
+      ctx.fillRect(0, idx * bandH, W, bandH + 1);
     });
 
     // Pixel Sun
     ctx.fillStyle = isSunset ? "#fff1c1" : "#fff7d6";
-    const sunX = isSunset ? 238 : 254;
-    const sunY = isSunset ? 56 : 26;
-    ctx.fillRect(sunX, sunY, 16, 16);
-    ctx.fillRect(sunX + 2, sunY - 2, 12, 20);
-    ctx.fillRect(sunX - 2, sunY + 2, 20, 12);
+    const sunX = Math.round(W * (isSunset ? 0.76 : 0.8));
+    const sunY = Math.round(horizonY * (isSunset ? 0.44 : 0.22));
+    ctx.fillRect(sunX, sunY, 14, 14);
+    ctx.fillRect(sunX + 2, sunY - 2, 10, 18);
+    ctx.fillRect(sunX - 2, sunY + 2, 18, 10);
 
     // Pixel Clouds
-    function drawCloud(x, y, scale) {
+    function drawCloud(x, y) {
       ctx.fillStyle = isSunset ? "#ffd9a8" : "#f5f1e4";
-      ctx.fillRect(x, y + 4 * scale, 22 * scale, 5 * scale);
-      ctx.fillRect(x + 4 * scale, y + 1 * scale, 12 * scale, 5 * scale);
-      ctx.fillRect(x + 9 * scale, y, 7 * scale, 4 * scale);
+      ctx.fillRect(x, y + 4, 22, 5);
+      ctx.fillRect(x + 4, y + 1, 12, 5);
+      ctx.fillRect(x + 9, y, 7, 4);
     }
-    drawCloud(28, 22, 1);
-    drawCloud(136, 16, 1);
-    drawCloud(208, 34, 1);
+    drawCloud(Math.round(W * 0.08), Math.round(horizonY * 0.18));
+    drawCloud(Math.round(W * 0.44), Math.round(horizonY * 0.12));
+    if (W > 140) {
+      drawCloud(Math.round(W * 0.68), Math.round(horizonY * 0.28));
+    }
 
     // Distant Himalayan Peaks (Annapurna / Machhapuchhre inspired)
     function drawPeak(cx, peakY, halfW, bodyCol, snowCol) {
-      for (let y = peakY; y < 126; y++) {
-        const t = (y - peakY) / (126 - peakY);
+      for (let y = peakY; y < horizonY + 6; y++) {
+        const t = (y - peakY) / Math.max(1, horizonY + 6 - peakY);
         const w = Math.floor(halfW * t);
-        ctx.fillStyle = y - peakY < 16 ? snowCol : bodyCol;
+        ctx.fillStyle = y - peakY < 14 ? snowCol : bodyCol;
         ctx.fillRect(cx - w, y, w * 2, 1);
       }
     }
 
     const farMtn = isSunset ? "#6a4c5e" : "#7fa5c7";
     const farSnow = isSunset ? "#f5d3b3" : "#f5f1e4";
-    drawPeak(55, 58, 72, farMtn, farSnow);
-    drawPeak(162, 46, 86, farMtn, farSnow);
-    drawPeak(268, 56, 78, farMtn, farSnow);
+    const peakSpan = Math.max(36, Math.round(W * 0.26));
+    drawPeak(Math.round(W * 0.18), Math.round(horizonY * 0.48), peakSpan, farMtn, farSnow);
+    drawPeak(Math.round(W * 0.52), Math.round(horizonY * 0.36), Math.round(peakSpan * 1.15), farMtn, farSnow);
+    drawPeak(Math.round(W * 0.85), Math.round(horizonY * 0.46), peakSpan, farMtn, farSnow);
 
     // Midground Foothills
     const midHill = isSunset ? "#454a36" : "#5e8742";
     const midShade = isSunset ? "#343b28" : "#4e7434";
     for (let x = 0; x < W; x += 2) {
-      const h1 = 104 + Math.round(Math.sin(x * 0.025) * 9 + Math.cos(x * 0.06) * 4);
+      const h1 = horizonY - 12 + Math.round(Math.sin(x * 0.03) * 7 + Math.cos(x * 0.07) * 3);
       ctx.fillStyle = midHill;
       ctx.fillRect(x, h1, 2, H - h1);
-      const h2 = 114 + Math.round(Math.cos(x * 0.03 + 1.2) * 7);
+      const h2 = horizonY - 4 + Math.round(Math.cos(x * 0.035 + 1.2) * 5);
       ctx.fillStyle = midShade;
       ctx.fillRect(x, h2, 2, H - h2);
     }
 
     // Foreground Meadow
     ctx.fillStyle = isSunset ? "#384c22" : "#6b911e";
-    ctx.fillRect(0, 124, W, H - 124);
+    ctx.fillRect(0, horizonY, W, H - horizonY);
     ctx.fillStyle = isSunset ? "#2c3d1a" : "#5c7f18";
-    ctx.fillRect(0, 146, W, H - 146);
+    ctx.fillRect(0, horizonY + Math.round((H - horizonY) * 0.42), W, H);
 
     // Pixel Pine Trees along ridge
     function drawPine(x, y) {
@@ -179,23 +185,28 @@
       ctx.fillStyle = "#4a3625";
       ctx.fillRect(x + 2, y + 9, 2, 3);
     }
-    [16, 32, 44, 78, 92, 232, 248, 280, 298].forEach((tx, idx) => {
-      drawPine(tx, 114 + (idx % 3) * 3);
+    [0.05, 0.11, 0.17, 0.26, 0.74, 0.82, 0.9, 0.95].forEach((ratio, idx) => {
+      drawPine(Math.round(W * ratio), horizonY - 10 + (idx % 3) * 3);
     });
 
     // Scattered Wildflowers / Grass Tufts
-    for (let i = 0; i < 36; i++) {
+    const flowerCount = Math.max(18, Math.round(W / 9));
+    for (let i = 0; i < flowerCount; i++) {
       const fx = (i * 29 + 11) % W;
-      const fy = 128 + ((i * 17) % 38);
+      const fy = horizonY + 4 + ((i * 17) % Math.max(10, H - horizonY - 8));
       ctx.fillStyle = i % 3 === 0 ? "#ffb547" : i % 3 === 1 ? "#f5f1e4" : "#88b32a";
       ctx.fillRect(fx, fy, 2, 2);
     }
   }
 
-  drawMountainScene(document.getElementById("hero-bg-canvas"), "day");
-  drawMountainScene(document.getElementById("sunset-bg-canvas"), "sunset");
+  function renderAllScenes() {
+    drawMountainScene(document.getElementById("hero-bg-canvas"), "day");
+    drawMountainScene(document.getElementById("sunset-bg-canvas"), "sunset");
+  }
+  renderAllScenes();
+  window.addEventListener("resize", renderAllScenes);
 
-  /* 6. INTERACTIVE PIXEL AVATAR IN HERO */
+  /* 6. INTERACTIVE PIXEL AVATAR IN HERO (SQUARE PIXELS ON ALL SCREENS) */
   const stage = document.getElementById("hero-avatar-stage");
   const avatarCanvas = document.getElementById("hero-avatar-canvas");
   const bubble = document.getElementById("avatar-bubble");
@@ -203,11 +214,21 @@
 
   if (stage && avatarCanvas && bubble && bubbleText) {
     const ctx = avatarCanvas.getContext("2d");
-    const W = 260;
-    const H = 80;
-    avatarCanvas.width = W;
-    avatarCanvas.height = H;
-    ctx.imageSmoothingEnabled = false;
+    const pixelScale = 4;
+    let W = 260;
+    let H = 65;
+
+    function syncAvatarCanvasSize() {
+      const rect = stage.getBoundingClientRect();
+      const prevRatio = W ? x / W : 0.5;
+      W = Math.max(88, Math.round((rect.width || 960) / pixelScale));
+      H = Math.max(52, Math.round((rect.height || 240) / pixelScale));
+      avatarCanvas.width = W;
+      avatarCanvas.height = H;
+      ctx.imageSmoothingEnabled = false;
+      x = Math.max(16, Math.min(W - 16, prevRatio * W));
+      targetX = x;
+    }
 
     const lines = [
       "hi! i'm nabraj",
@@ -221,6 +242,9 @@
     let targetX = W / 2;
     let facing = 1;
     let frame = 0;
+
+    syncAvatarCanvasSize();
+    window.addEventListener("resize", syncAvatarCanvasSize);
 
     function drawAvatar(px, py, stepFrame, dir) {
       const gx = Math.round(px);
@@ -280,17 +304,17 @@
       let stepFrame = 0;
       if (Math.abs(dx) > 1.5) {
         facing = dx > 0 ? 1 : -1;
-        x += Math.sign(dx) * 1.4;
+        x += Math.sign(dx) * 1.25;
         frame++;
         stepFrame = Math.floor(frame / 6) % 2 === 0 ? 1 : 2;
       } else {
         x = targetX;
       }
 
-      drawAvatar(x, 66, stepFrame, facing);
+      drawAvatar(x, H - 10, stepFrame, facing);
 
       // Position speech bubble above avatar
-      const pct = Math.max(14, Math.min(86, (x / W) * 100));
+      const pct = Math.max(20, Math.min(80, (x / W) * 100));
       bubble.style.left = pct + "%";
 
       requestAnimationFrame(renderLoop);
@@ -303,7 +327,7 @@
         lineIdx = (lineIdx + 1) % lines.length;
         bubbleText.textContent = lines[lineIdx];
       } else {
-        targetX = Math.max(24, Math.min(W - 24, clickX));
+        targetX = Math.max(16, Math.min(W - 16, clickX));
       }
     });
 
