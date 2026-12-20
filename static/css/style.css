@@ -646,16 +646,18 @@ h4,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: 124px;
-  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-soft) 68%, #77a327 68%, #6b911e 100%);
+  padding-top: 112px;
+  background-color: #7ec4f8;
   overflow: hidden;
 }
 
-.hero-bg-canvas {
+.hero-bg-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   pointer-events: none;
@@ -666,11 +668,11 @@ h4,
   position: relative;
   z-index: 3;
   text-align: center;
-  padding-block: 24px 12px;
+  padding-block: 16px 8px;
 }
 
 .hero-status-row {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .hero-subtitle {
@@ -679,7 +681,7 @@ h4,
   line-height: 1.38;
   color: var(--ink);
   max-width: 34ch;
-  margin: 20px auto 0;
+  margin: 16px auto 0;
 }
 
 .hero-actions {
@@ -687,16 +689,16 @@ h4,
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
-/* Interactive Pixel Avatar Stage */
+/* Interactive 3D Pixel Avatar Stage */
 .hero-avatar-stage {
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 1040px;
-  margin: 12px auto 0;
+  max-width: 1120px;
+  margin: auto auto 0;
   height: 220px;
   cursor: pointer;
   user-select: none;
@@ -704,7 +706,7 @@ h4,
 
 @media (min-width: 768px) {
   .hero-avatar-stage {
-    height: 260px;
+    height: 270px;
   }
 }
 
@@ -718,54 +720,59 @@ h4,
 
 .avatar-bubble {
   position: absolute;
-  bottom: 138px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 158px;
+  left: 30%;
+  transform: translateX(-25%);
   pointer-events: none;
-  transition: left 200ms steps(4);
   white-space: nowrap;
   z-index: 4;
 }
 
 @media (min-width: 768px) {
   .avatar-bubble {
-    bottom: 164px;
+    bottom: 192px;
   }
 }
 
 .avatar-bubble .px-pill-inner {
-  font-size: 19px;
-  padding: 6px 14px;
+  font-size: 20px;
+  padding: 7px 14px;
+}
+
+.avatar-bubble-tail {
+  position: absolute;
+  left: 16px;
+  bottom: -8px;
+  width: 12px;
+  height: 8px;
+  display: block;
 }
 
 .avatar-hint {
   position: absolute;
   right: 16px;
-  bottom: 12px;
+  bottom: 14px;
   font-family: var(--font-pixel);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--paper);
   background: rgba(28, 36, 49, 0.72);
-  padding: 3px 8px;
+  padding: 3px 9px;
   pointer-events: none;
 }
 
-/* 64px Pixel Dither Strip (Grass -> Paper) */
+/* 64px Graduated Bayer Pixel Dither Strip (Grass -> Paper) */
 .dither-strip {
   position: relative;
   z-index: 4;
-  height: 56px;
+  height: 64px;
   width: 100%;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(45deg, var(--grass) 25%, transparent 25%),
-    linear-gradient(-45deg, var(--grass) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, var(--grass) 75%),
-    linear-gradient(-45deg, transparent 75%, var(--grass) 75%);
-  background-size: 16px 16px;
-  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-  mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
+  margin-top: -16px;
+  background-repeat: repeat-x;
+  background-size: 16px 64px;
+  background-position: bottom left;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
 }
 
 /* 9. SECTION HEADERS & GRIDS */
@@ -1286,26 +1293,24 @@ h4,
 .dither-strip-top {
   position: relative;
   z-index: 4;
-  height: 48px;
+  height: 64px;
   width: 100%;
-  background-color: var(--paper);
-  mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
-  background-image:
-    linear-gradient(45deg, var(--dusk) 25%, transparent 25%),
-    linear-gradient(-45deg, var(--dusk) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, var(--dusk) 75%),
-    linear-gradient(-45deg, transparent 75%, var(--dusk) 75%);
-  background-size: 16px 16px;
-  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-repeat: repeat-x;
+  background-size: 16px 64px;
+  background-position: bottom left;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
   transform: scaleY(-1);
+  pointer-events: none;
 }
 
-.sunset-bg-canvas {
+.sunset-bg-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   pointer-events: none;

@@ -6,7 +6,12 @@
 
 <!-- 1. HERO: INTERACTIVE HIMALAYAN PIXEL VALLEY -->
 <section class="hero-valley">
-  <canvas id="hero-bg-canvas" class="hero-bg-canvas" aria-hidden="true"></canvas>
+  <img
+    src="{% static 'images/valley-day.png' %}"
+    alt=""
+    class="hero-bg-img"
+    aria-hidden="true"
+  />
 
   <div class="shell-wide hero-content">
     <div class="hero-status-row">
@@ -36,17 +41,30 @@
     </div>
   </div>
 
-  <!-- Interactive Pixel Avatar Stage -->
+  <!-- Interactive 3D Pixelated Voxel Avatar Stage -->
   <div class="hero-avatar-stage" id="hero-avatar-stage" title="Click the grass to walk, or click Nabraj to chat">
-    <div class="avatar-bubble px-pill px-corners" id="avatar-bubble">
-      <span class="px-pill-inner" id="avatar-bubble-text">hi! i'm {{ detail.first_name|default:"nabraj"|lower }}</span>
+    <div class="avatar-bubble" id="avatar-bubble">
+      <span class="px-pill px-corners">
+        <span class="px-pill-inner" id="avatar-bubble-text">hi! i'm {{ detail.first_name|default:"nabraj"|lower }}</span>
+      </span>
+      <svg class="avatar-bubble-tail" viewBox="0 0 12 8" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="0" y="0" width="12" height="3" fill="#1c2431"/>
+        <rect x="2" y="0" width="8" height="3" fill="#f5f1e4"/>
+        <rect x="2" y="3" width="6" height="3" fill="#1c2431"/>
+        <rect x="4" y="3" width="3" height="2" fill="#f5f1e4"/>
+        <rect x="3" y="6" width="3" height="2" fill="#1c2431"/>
+      </svg>
     </div>
     <canvas id="hero-avatar-canvas" class="hero-avatar-canvas"></canvas>
     <span class="avatar-hint">click grass to walk</span>
   </div>
 
-  <!-- 56px Pixel Dither Strip (Grass -> Paper) -->
-  <div class="dither-strip" aria-hidden="true"></div>
+  <!-- 64px Graduated Bayer Pixel Dither Strip (Grass -> Paper) -->
+  <div
+    class="dither-strip"
+    style="background-image: url('{% static 'images/dither-paper.png' %}');"
+    aria-hidden="true">
+  </div>
 </section>
 
 <!-- 2. TECHNICAL SKILLS (PIXEL TILE GRID) -->
@@ -403,8 +421,17 @@
 
 <!-- 7. SUNSET VALLEY CONTACT SECTION + FLOATING FOOTER -->
 <section class="sunset-section" id="contact">
-  <div class="dither-strip-top" aria-hidden="true"></div>
-  <canvas id="sunset-bg-canvas" class="sunset-bg-canvas" aria-hidden="true"></canvas>
+  <div
+    class="dither-strip-top"
+    style="background-image: url('{% static 'images/dither-paper.png' %}');"
+    aria-hidden="true">
+  </div>
+  <img
+    src="{% static 'images/valley-sunset.png' %}"
+    alt=""
+    class="sunset-bg-img"
+    aria-hidden="true"
+  />
 
   <div class="shell-wide sunset-content">
     <h2 class="display-contact" data-reveal>
@@ -484,3 +511,8 @@
 {% endblock %}
 
 {% block footer %}{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+<script src="{% static 'js/voxel-avatar.js' %}" defer></script>
+{% endblock %}
