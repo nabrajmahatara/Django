@@ -13,10 +13,11 @@ from django.shortcuts import redirect
 
 def home(request):
     my_detail = MyDetail.objects.first()
-    qualifications = Qualification.objects.all()
-    certificates =   Certificate.objects.all()
-    experiences=Experience.objects.all()
-    skills = Skill.objects.all()
+    qualifications = Qualification.objects.all().order_by("-start_year")
+    certificates = Certificate.objects.all().order_by("-issue_date")
+    experiences = Experience.objects.all().order_by("-start_year")
+    projects_list = Project.objects.all().order_by("-created_at")
+    skills = Skill.objects.all().order_by("-percentage")
     socials = SocialLink.objects.all()
 
     if request.method == "POST":
@@ -29,30 +30,16 @@ def home(request):
 
         messages.success(request, "Message sent successfully!")
         return redirect("home")
-    
-    # print(my_detail)
-    # print(my_detail.first_name)
-    # print(my_detail.hobbies)
-    # print(my_detail.last_name)
-    # print(my_detail.address)
-    # print(my_detail.profile_image)
-    # print(my_detail.email)
-    # print(my_detail.bio)
+
     context = {
-        'detail':my_detail,
-        'qualifications':qualifications,
-        'certificates':certificates,
-        'experiences':experiences,
+        "detail": my_detail,
+        "qualifications": qualifications,
+        "certificates": certificates,
+        "experiences": experiences,
+        "projects": projects_list,
         "skills": skills,
         "socials": socials,
         "blogs": Blog.objects.order_by("-created_at")[:3],
-        
-# 'fname':my_detail.first_name,
-# 'last_name':my_detail.last_name,
-# 'profileimage':my_detail.profile_image,
-# 'hobbies':my_detail.hobbies,
-# 'email':my_detail.email
-
     }
 
     return render(request, "mysite/home.html", context)

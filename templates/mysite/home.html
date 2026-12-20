@@ -1,337 +1,486 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Home{% endblock %}
+{% block title %}{{ detail.first_name|default:"Nabraj" }} {{ detail.last_name|default:"Mahatara" }} — Portfolio{% endblock %}
+
 {% block content %}
 
-<!-- HERO -->
-<header class="hero">
-  <div class="shell">
-    <div class="row g-5 align-items-center">
-      <div class="col-lg-7">
-        <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+<!-- 1. HERO: INTERACTIVE HIMALAYAN PIXEL VALLEY -->
+<section class="hero-valley">
+  <canvas id="hero-bg-canvas" class="hero-bg-canvas" aria-hidden="true"></canvas>
 
-        <h1>
-          {{ detail.first_name }}
+  <div class="shell-wide hero-content">
+    <div class="hero-status-row">
+      <span class="px-pill px-corners px-pill-ink">
+        <span class="px-pill-inner">
+          <span class="px-dot"></span>
+          full-stack developer · {{ detail.address|default:"Pokhara"|lower }}, nepal
+        </span>
+      </span>
+    </div>
 
-          <span> {{ detail.last_name }} </span>
-        </h1>
+    <h1 class="display-hero">
+      hey, i'm {{ detail.first_name|default:"nabraj"|lower }}.
+    </h1>
 
-        <p class="lead mt-4">{{ detail.hobbies }}</p>
+    <p class="hero-subtitle">
+      building django backends, react interfaces, and clean full-stack web apps from pokhara.
+    </p>
 
-        <div class="d-flex gap-3 mt-4">
-          <a href="{% url 'projects' %}" class="btn btn-ink"> View Projects </a>
-
-          <a href="{% url 'blog' %}" class="btn btn-ghost"> Visit Blog </a>
-        </div>
-      </div>
-
-      <div class="col-lg-5">
-        <div class="portrait">
-          {% if detail.profile_image %}
-          <img src="{{ detail.profile_image.url }}" alt="{{ detail.first_name }}" />
-          {% else %}
-          <img src="{% static 'images/default.jpg' %}" alt="Default profile" />
-          {% endif %}
-        </div>
-      </div>
+    <div class="hero-actions">
+      <a href="#work" class="px-btn px-btn-ink">
+        <span class="px-btn-inner">see my work ↓</span>
+      </a>
+      <a href="#contact" class="px-btn px-btn-paper">
+        <span class="px-btn-inner">say hi <span class="arrow">-&gt;</span></span>
+      </a>
     </div>
   </div>
-</header>
 
-<hr class="rule" />
-
-<!-- ABOUT -->
-
-<section class="section">
-  <div class="shell">
-    <div class="row">
-      <div class="col-lg-4">
-        <p class="eyebrow">ABOUT ME</p>
-
-        <h2>Who I Am</h2>
-      </div>
-
-      <div class="col-lg-8">
-        <h4>{{ detail.first_name }} {{ detail.last_name }}</h4>
-
-        <p>I am passionate about Django, Python and Full Stack Development.</p>
-
-        <p>{{ detail.hobbies }}</p>
-
-        <p>
-          <strong>Email:</strong>
-
-          {{ detail.email }}
-        </p>
-      </div>
+  <!-- Interactive Pixel Avatar Stage -->
+  <div class="hero-avatar-stage" id="hero-avatar-stage" title="Click the grass to walk, or click Nabraj to chat">
+    <div class="avatar-bubble px-pill px-corners" id="avatar-bubble">
+      <span class="px-pill-inner" id="avatar-bubble-text">hi! i'm {{ detail.first_name|default:"nabraj"|lower }}</span>
     </div>
+    <canvas id="hero-avatar-canvas" class="hero-avatar-canvas"></canvas>
+    <span class="avatar-hint">click grass to walk</span>
   </div>
+
+  <!-- 56px Pixel Dither Strip (Grass -> Paper) -->
+  <div class="dither-strip" aria-hidden="true"></div>
 </section>
 
-<hr class="rule" />
+<!-- 2. TECHNICAL SKILLS (PIXEL TILE GRID) -->
+<section class="section-pad" id="skills">
+  <div class="shell-wide">
+    <div class="section-subbar" data-reveal>
+      <span class="px-pill px-corners px-pill-ink">
+        <span class="px-pill-inner">
+          <span class="px-dot"></span>
+          core stack &amp; tools
+        </span>
+      </span>
 
-<!-- EXPERIENCE -->
-
-<section class="section">
-  <div class="shell">
-    <p class="eyebrow">EXPERIENCE</p>
-
-    <h2 class="mb-4">My Journey</h2>
-
-    {% for e in experiences %}
-
-    <a class="work-row">
-      <span class="year"> {{ e.start_year }} </span>
-
-      <span class="title"> {{ e.company }} </span>
-
-      <span class="kind"> {{ e.position }} </span>
-    </a>
-
-    {% empty %}
-
-    <p>No Experience Added.</p>
-
-    {% endfor %}
-  </div>
-</section>
-
-<hr class="rule" />
-
-<!-- EDUCATION -->
-
-<section class="section">
-  <div class="shell">
-    <p class="eyebrow">QUALIFICATIONS</p>
-
-    <h2>Education</h2>
-
-    <div class="row">
-      {% for q in qualifications %}
-
-      <div class="col-md-6">
-        <div class="post-card">
-          <div class="body">
-            <h3>{{ q.title }}</h3>
-
-            <p>{{ q.institute }}</p>
-
-            <p>
-              {{ q.start_year }} - {% if q.end_year %} {{ q.end_year }} {% else
-              %} Present {% endif %}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {% empty %}
-
-      <p>No Qualification Added.</p>
-
-      {% endfor %}
+      <span class="px-pill px-corners px-pill-paper2">
+        <span class="px-pill-inner">
+          django · react · python · node.js · java
+        </span>
+      </span>
     </div>
-  </div>
-</section>
 
-<hr class="rule" />
+    <h2 class="display-section" style="margin-bottom: 36px;" data-reveal>
+      tools i build with.
+    </h2>
 
-<!-- CERTIFICATES -->
-
-<section class="section">
-  <div class="shell">
-    <p class="eyebrow">CERTIFICATES</p>
-
-    <h2>Achievements</h2>
-
-    <div class="row">
-      {% for c in certificates %}
-
-      <div class="col-md-4">
-        <div class="post-card">
-          <div class="body">
-            <h3>{{ c.title }}</h3>
-
-            <p>Issued: {{ c.issue_date }}</p>
-          </div>
-        </div>
-      </div>
-
-      {% empty %}
-
-      <p>No Certificates Added.</p>
-
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<hr class="rule" />
-
-<hr class="rule">
-
-<section class="section">
-
-  <div class="shell">
-
-    <p class="eyebrow">SKILLS</p>
-
-    <h2>Technical Skills</h2>
-
-    <div class="row">
-
+    <div class="skills-tile-grid" data-reveal>
       {% for skill in skills %}
-
-      <div class="col-md-6 mb-4">
-
-        <h5>{{ skill.name }}</h5>
-
-        <div class="progress" style="height:10px;">
-
-          <div class="progress-bar bg-primary" role="progressbar" style="width: {{ skill.percentage }}%;">
-
+      <div class="px-frame px-corners skill-tile-frame" style="--bw: 3px;">
+        <div class="px-frame-inner skill-tile-inner">
+          <div class="skill-tile-top">
+            <span class="skill-tile-name">{{ skill.name|lower }}</span>
+            <span class="skill-tile-pct">{{ skill.percentage }}%</span>
           </div>
-
+          <div class="pixel-meter" aria-label="{{ skill.name }} proficiency {{ skill.percentage }}%">
+            <span class="{% if skill.percentage >= 10 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 20 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 30 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 40 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 50 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 60 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 70 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 80 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 90 %}is-filled{% endif %}"></span>
+            <span class="{% if skill.percentage >= 95 %}is-filled{% endif %}"></span>
+          </div>
         </div>
-
       </div>
-
       {% empty %}
-
-      <p>No skills added yet.</p>
-
+      <p class="body-copy">No skills added yet.</p>
       {% endfor %}
-
     </div>
-
   </div>
-
 </section>
 
-<!-- LATEST BLOG -->
+<hr class="section-divider" />
 
-<section class="section">
-  <div class="shell">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<!-- 3. FEATURED PROJECTS (RETRO OS / BROWSER WINDOWS) -->
+<section class="section-pad" id="work">
+  <div class="shell-wide">
+    <div class="split-header" data-reveal>
+      <h2 class="display-section">projects i've built.</h2>
       <div>
-        <p class="eyebrow">LATEST BLOGS</p>
-
-        <h2>Recent Posts</h2>
+        <p class="body-copy">
+          Full-stack web applications, e-commerce platforms, and coding experiments crafted with care.
+        </p>
+        <div style="margin-top: 18px;">
+          <a href="{% url 'projects' %}" class="px-btn px-btn-paper">
+            <span class="px-btn-inner">all projects <span class="arrow">-&gt;</span></span>
+          </a>
+        </div>
       </div>
-
-      <a href="{% url 'blog' %}" class="btn btn-ghost"> View All </a>
     </div>
 
-    <div class="row">
-      {% for blog in blogs|slice:":3" %}
-
-      <div class="col-lg-4">
-        <article class="post-card">
-          {% if blog.image %}
-
-          <img src="{{ blog.image.url }}" class="thumb" />
-
-          {% endif %}
-
-          <div class="body">
-            <p class="meta">{{ blog.created_at|date:"d M Y" }}</p>
-
-            <h3>
-              <a href="{% url 'blog_details' blog.id %}"> {{ blog.title }} </a>
-            </h3>
-
-            <p>{{ blog.content|truncatewords:20 }}</p>
-
-            <a class="more" href="{% url 'blog_details' blog.id %}">
-              Read More →
-            </a>
-          </div>
-        </article>
-      </div>
-
-      {% empty %}
-
-      <p>No Blogs Yet.</p>
-
-      {% endfor %}
-      <hr class="rule">
-
-      <section class="section contact">
-
-        <div class="shell">
-
-          <div class="row">
-
-            <div class="col-lg-5">
-
-              <p class="eyebrow">
-
-                CONTACT
-
-              </p>
-
-              <h2>
-
-                Let's Work Together
-
-              </h2>
-
-              <p>
-
-                Interested in working together or have a project in mind?
-
-              </p>
-
-              <p>
-
-                <strong>Email</strong><br>
-
-                {{ detail.email }}
-
-              </p>
-
-              <p>
-
-                <strong>Address</strong><br>
-
-                {{ detail.address }}
-
-              </p>
-
-            </div>
-
-            <div class="col-lg-7">
-              {% if messages %}
-              {% for message in messages %}
-              <div class="alert alert-success">
-                {{ message }}
+    <div class="apps-grid">
+      {% for project in projects|slice:":4" %}
+      <article class="window-card" data-reveal>
+        <div class="px-frame px-corners window-frame-wrap" style="--bw: 3px;">
+          <div class="px-frame-inner">
+            <div class="window-topbar">
+              <div class="window-title-group">
+                <span class="window-favicon"></span>
+                <span class="window-domain">{{ project.title|slugify }}.app</span>
               </div>
-              {% endfor %}
-              {% endif %}
-              <form method="POST">
-                {% csrf_token %}
-
-                <input type="text" name="name" class="form-control mb-3" placeholder="Your Name" required>
-
-                <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
-
-                <input type="text" name="subject" class="form-control mb-3" placeholder="Subject">
-
-                <textarea name="message" class="form-control mb-3" rows="5" placeholder="Message" required></textarea>
-
-                <button type="submit" class="btn btn-ink">
-                  Send Message
-                </button>
-              </form>
-
+              <div class="window-controls" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
             </div>
 
+            <div class="window-stage">
+              {% if project.image %}
+              <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy" />
+              {% else %}
+              <div class="pixel-fallback-stage">
+                <div class="fallback-terminal px-corners">
+                  <div><span class="prompt">$</span> open {{ project.title|slugify }}</div>
+                  <div><span class="accent">&gt;</span> stack: {{ project.technologies }}</div>
+                  <div><span class="prompt">ok</span> status: shipped · {{ project.created_at|date:"Y" }}</div>
+                </div>
+                <div class="fallback-footer-bars" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              {% endif %}
+            </div>
           </div>
-
         </div>
 
-      </section>
+        <div class="window-meta-badges">
+          <span class="px-pill px-corners px-pill-ink">
+            <span class="px-pill-inner">
+              <span class="px-dot"></span>
+              {{ project.created_at|date:"Y" }}
+            </span>
+          </span>
+          <span class="px-pill px-corners">
+            <span class="px-pill-inner">{{ project.technologies|lower }}</span>
+          </span>
+        </div>
+
+        <div class="window-body">
+          <h3 class="card-title">{{ project.title|lower }}</h3>
+          <p class="body-copy">{{ project.description }}</p>
+        </div>
+
+        <div class="window-actions">
+          {% if project.github %}
+          <a href="{{ project.github }}" target="_blank" rel="noopener" class="px-btn px-btn-paper">
+            <span class="px-btn-inner">github ↗</span>
+          </a>
+          {% endif %}
+          {% if project.live_demo %}
+          <a href="{{ project.live_demo }}" target="_blank" rel="noopener" class="px-btn px-btn-grass">
+            <span class="px-btn-inner">live demo ↗</span>
+          </a>
+          {% endif %}
+        </div>
+      </article>
+      {% empty %}
+      <p class="body-copy">No projects added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- 4. ABOUT SECTION (ASYMMETRIC 7/5 + TINTED STATUS CARD) -->
+<section class="section-pad" id="about">
+  <div class="shell-wide">
+    <div class="about-grid">
+      <div class="about-copy-stack" data-reveal>
+        <h2 class="display-section">a bit about me.</h2>
+
+        <p class="lead-copy">
+          I'm {{ detail.first_name|default:"Nabraj" }} {{ detail.last_name|default:"Mahatara" }} — a full-stack developer and BIT student based in {{ detail.address|default:"Pokhara" }}, Nepal.
+        </p>
+
+        <p class="body-copy">
+          {{ detail.bio|default:"Passionate about Django, Python, React, and building clean full-stack web applications." }}
+        </p>
+
+        {% if detail.hobbies %}
+        <p class="body-copy">
+          Outside of code: {{ detail.hobbies }}.
+        </p>
+        {% endif %}
+
+        <div class="about-portrait-row">
+          {% if detail.profile_image %}
+          <div class="px-frame px-corners about-avatar-frame" style="--bw: 3px;">
+            <div class="px-frame-inner">
+              <img src="{{ detail.profile_image.url }}" alt="{{ detail.first_name }} {{ detail.last_name }}" />
+            </div>
+          </div>
+          {% endif %}
+          <div>
+            <h3 class="card-title">{{ detail.first_name|default:"Nabraj"|lower }} {{ detail.last_name|default:"Mahatara"|lower }}</h3>
+            <p class="meta-line">{{ detail.email }} · {{ detail.address|default:"Pokhara" }}, Nepal</p>
+            <div style="margin-top: 10px;">
+              <a href="{% url 'about' %}" class="px-btn px-btn-paper">
+                <span class="px-btn-inner">more about me <span class="arrow">-&gt;</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Tinted Status & Stack Card -->
+      <aside class="px-frame px-corners" style="--bw: 3px; --surface: var(--paper-2);" data-reveal>
+        <div class="px-frame-inner status-card-inner">
+          <h3 class="status-heading">
+            <span class="px-dot" style="width: 12px; height: 12px;"></span>
+            right now
+          </h3>
+          <ul class="status-list">
+            {% for e in experiences|slice:":1" %}
+            <li>{{ e.position }} at {{ e.company }}</li>
+            {% endfor %}
+            {% for q in qualifications|slice:":1" %}
+            <li>Studying {{ q.title }} at {{ q.institute }}</li>
+            {% endfor %}
+            <li>Shipping Django &amp; React projects from {{ detail.address|default:"Pokhara" }}</li>
+          </ul>
+
+          <hr class="status-divider" />
+
+          <h3 class="status-heading">what i use</h3>
+          <div class="stack-tags">
+            {% for skill in skills %}
+            <span class="px-pill px-corners">
+              <span class="px-pill-inner">{{ skill.name|lower }}</span>
+            </span>
+            {% endfor %}
+            <span class="px-pill px-corners">
+              <span class="px-pill-inner">javascript</span>
+            </span>
+            <span class="px-pill px-corners">
+              <span class="px-pill-inner">git</span>
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- 5. EXPERIENCE, EDUCATION & CERTIFICATES -->
+<section class="section-pad" id="journey">
+  <div class="shell-wide">
+    <div class="split-header" data-reveal>
+      <h2 class="display-section">experience &amp; education.</h2>
+      <div>
+        <p class="body-copy">
+          My path across full-stack engineering, university studies, and certifications.
+        </p>
+        <div style="margin-top: 18px;">
+          <a href="{% url 'cv' %}" class="px-btn px-btn-paper">
+            <span class="px-btn-inner">full cv <span class="arrow">-&gt;</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="journey-list">
+      {% for e in experiences %}
+      <div class="px-frame px-corners journey-row-frame" style="--bw: 3px;" data-reveal>
+        <div class="px-frame-inner journey-row-inner">
+          <span class="journey-date">
+            {{ e.start_year|date:"Y" }} — {% if e.end_year %}{{ e.end_year|date:"Y" }}{% else %}present{% endif %}
+          </span>
+          <div>
+            <div class="journey-role">{{ e.position|lower }}</div>
+            <div class="journey-org">{{ e.company }} · {{ e.skills }}</div>
+          </div>
+          <span class="px-pill px-corners px-pill-ink">
+            <span class="px-pill-inner"><span class="px-dot"></span>experience</span>
+          </span>
+        </div>
+      </div>
+      {% endfor %}
+
+      {% for q in qualifications %}
+      <div class="px-frame px-corners journey-row-frame" style="--bw: 3px;" data-reveal>
+        <div class="px-frame-inner journey-row-inner">
+          <span class="journey-date">
+            {{ q.start_year|date:"Y" }} — {% if q.end_year %}{{ q.end_year|date:"Y" }}{% else %}present{% endif %}
+          </span>
+          <div>
+            <div class="journey-role">{{ q.title|lower }}</div>
+            <div class="journey-org">{{ q.institute }}</div>
+          </div>
+          <span class="px-pill px-corners px-pill-paper2">
+            <span class="px-pill-inner">education</span>
+          </span>
+        </div>
+      </div>
+      {% endfor %}
+
+      {% for c in certificates %}
+      <div class="px-frame px-corners journey-row-frame" style="--bw: 3px;" data-reveal>
+        <div class="px-frame-inner journey-row-inner">
+          <span class="journey-date">{{ c.issue_date|date:"M Y"|lower }}</span>
+          <div>
+            <div class="journey-role">{{ c.title|lower }}</div>
+            <div class="journey-org">{{ c.issuing_organization }}</div>
+          </div>
+          <span class="px-pill px-corners">
+            <span class="px-pill-inner"><span class="px-dot px-dot-sun"></span>certificate</span>
+          </span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- 6. RECENT BLOG POSTS (PIXEL LAPTOP SHOWCASE GRID) -->
+<section class="section-pad" id="writing">
+  <div class="shell-wide">
+    <div class="split-header" data-reveal>
+      <h2 class="display-section">stories &amp; notes.</h2>
+      <div>
+        <p class="body-copy">
+          Thoughts on coding, Nepali folklore, travel, and everyday life from my digital journal.
+        </p>
+        <div style="margin-top: 18px;">
+          <a href="{% url 'blog' %}" class="px-btn px-btn-paper">
+            <span class="px-btn-inner">all articles <span class="arrow">-&gt;</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="laptop-grid">
+      {% for blog in blogs|slice:":3" %}
+      <a href="{% url 'blog_details' blog.id %}" class="laptop-card" data-reveal>
+        <div class="laptop-device">
+          <div class="laptop-lid px-lid">
+            <div class="laptop-cam" aria-hidden="true"></div>
+            <div class="laptop-screen">
+              {% if blog.image %}
+              <img src="{{ blog.image.url }}" alt="{{ blog.title }}" loading="lazy" />
+              {% else %}
+              <div class="pixel-fallback-stage">
+                <div class="fallback-terminal px-corners">
+                  <div><span class="prompt">$</span> cat post_{{ blog.id }}.md</div>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          <svg class="laptop-base" viewBox="0 0 240 14" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="0" y="0" width="240" height="8" fill="#1c2431"/>
+            <rect x="4" y="2" width="232" height="4" fill="#ebe5d1"/>
+            <rect x="96" y="2" width="48" height="3" fill="#1c2431"/>
+            <rect x="8" y="8" width="224" height="6" fill="#1c2431"/>
+          </svg>
+        </div>
+
+        <div class="laptop-info">
+          <h3>{{ blog.title|lower }}</h3>
+          <p class="meta-line">{{ blog.author.name|lower }} · {{ blog.created_at|date:"d M Y"|lower }}</p>
+        </div>
+      </a>
+      {% empty %}
+      <p class="body-copy">No blog posts yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7. SUNSET VALLEY CONTACT SECTION + FLOATING FOOTER -->
+<section class="sunset-section" id="contact">
+  <div class="dither-strip-top" aria-hidden="true"></div>
+  <canvas id="sunset-bg-canvas" class="sunset-bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell-wide sunset-content">
+    <h2 class="display-contact" data-reveal>
+      building something?<br />
+      <span class="ink-highlight px-corners-2">say hi.</span>
+    </h2>
+
+    <div class="contact-card-wrap" data-reveal>
+      <div class="px-frame px-corners" style="--bw: 3px;">
+        <div class="px-frame-inner contact-card-inner">
+          <p class="lead-copy">
+            Have a project, internship, or idea in mind? Send a message or grab my email directly.
+          </p>
+
+          <div class="contact-quick-actions">
+            {% if detail.email %}
+            <button type="button" class="px-btn px-btn-ink" data-copy-email="{{ detail.email }}">
+              <span class="px-btn-inner">copy email</span>
+            </button>
+            <a href="mailto:{{ detail.email }}" class="px-btn px-btn-paper">
+              <span class="px-btn-inner">open mail ↗</span>
+            </a>
+            {% endif %}
+          </div>
+
+          {% if detail.email %}
+          <a href="mailto:{{ detail.email }}" class="contact-email-link">{{ detail.email }}</a>
+          {% endif %}
+
+          {% if messages %}
+          <div style="margin-top: 18px;">
+            {% for message in messages %}
+            <div class="px-alert px-corners">{{ message }}</div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <form method="POST" action="{% url 'home' %}#contact" class="px-form">
+            {% csrf_token %}
+            <div class="px-form-row">
+              <input type="text" name="name" class="px-input" placeholder="your name" required />
+              <input type="email" name="email" class="px-input" placeholder="your email" required />
+            </div>
+            <input type="text" name="subject" class="px-input" placeholder="subject" />
+            <textarea name="message" class="px-input" rows="4" placeholder="tell me about what you're building..." required></textarea>
+            <div>
+              <button type="submit" class="px-btn px-btn-grass">
+                <span class="px-btn-inner">send message <span class="arrow">-&gt;</span></span>
+              </button>
+            </div>
+          </form>
+
+          {% if socials %}
+          <div class="contact-socials">
+            {% for social in socials %}
+            <a href="{{ social.url }}" target="_blank" rel="noopener" class="contact-social-link">
+              {{ social.platform|lower }} ↗
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="sunset-footer-wrap">
+      <div class="px-frame px-corners" style="--bw: 3px;">
+        <div class="px-frame-inner footer-bar">
+          <span class="footer-meta">made in {{ detail.address|default:"pokhara"|lower }} · nepal · 2026</span>
+          <a href="#top" class="footer-top-link">back to top ↑</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 {% endblock %}
+
+{% block footer %}{% endblock %}
