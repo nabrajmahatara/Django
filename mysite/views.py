@@ -89,7 +89,7 @@ def cv(request):
 def projects(request):
 
     context = {
-        "projects": Project.objects.all()
+        "projects": Project.objects.all().order_by("-created_at")
     }
 
     return render(
